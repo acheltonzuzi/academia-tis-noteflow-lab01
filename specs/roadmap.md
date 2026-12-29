@@ -6,6 +6,8 @@ Cada fase é implementada como uma ou mais features com especificação própria
 
 Foco exclusivo na interface: todas as páginas e componentes construídos com **dados mock** (estáticos, em memória), sem base de dados, Prisma, Supabase nem Server Actions. O objectivo é validar o design, a navegação e a experiência antes de ligar a persistência.
 
+**Base de design:** `public/main-ui.png` — layout em três colunas (sidebar, lista de notas, painel da nota), estilo minimalista e monocromático. Ver a secção "Referência de design" no `CLAUDE.md` para os detalhes e as adaptações ao âmbito da v1.
+
 - [ ] Layout base: navegação (sidebar/header), metadados da aplicação, tema (cores, tipografia, modo claro/escuro).
 - [ ] Componentes de UI reutilizáveis: botão, input, textarea, card, badge, modal/diálogo de confirmação, toast/feedback.
 - [ ] Estados de UI: vazio, carregamento (skeleton) e erro.

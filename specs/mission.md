@@ -54,6 +54,7 @@ Utilizadores individuais que precisam de um espaço digital para:
 - Componentes reutilizáveis e experiência consistente entre páginas.
 - Feedback visual para as operações realizadas.
 - Estados de carregamento, erro e ausência de conteúdo em todas as vistas.
+- Referência visual: `public/main-ui.png` (layout em três colunas: sidebar, lista de notas, painel da nota).
 
 ## Fora do âmbito (versões futuras)
 

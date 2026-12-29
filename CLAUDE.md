@@ -12,6 +12,29 @@ O projecto segue **Spec-Driven Development (SDD)**. As especificações em `spec
 - `specs/tech-stack.md` — tecnologias, modelo de dados, convenções de arquitectura.
 - `specs/roadmap.md` — fases e features por ordem de implementação.
 
+## Referência de design
+
+**`public/main-ui.png` é a base visual obrigatória da UI.** Abrir e analisar a imagem antes de criar ou alterar qualquer página ou componente; o resultado deve ser visualmente fiel a ela.
+
+O que a imagem define:
+
+- **Layout em três colunas** dentro de um contentor de cantos arredondados sobre fundo cinza claro:
+  1. **Sidebar** (esquerda): pesquisa ("Search notes..."), lista de secções com ícone de linha + menu `...`, item activo destacado com fundo branco; no fundo, "Add new folder" e "Settings".
+  2. **Lista de notas** (centro): título grande ("My Notes"), botão "Add new note" no topo, cartões com data em maiúsculas pequenas (ex.: `20 APR`), título, excerto de 2 linhas truncado e chips de tags (`+2 more` quando excedem); cartão seleccionado com fundo mais escuro.
+  3. **Painel da nota** (direita): breadcrumb (`My Notes > título`) com menu `...`, título grande a negrito, metadados em grelha rótulo/valor (Last Modified, Tags com chips + "Add new tag"), separador e conteúdo.
+- **Estilo**: minimalista, quase monocromático (brancos, cinzas, texto escuro), sem cores de destaque; tipografia sans-serif limpa; ícones de linha finos; cantos arredondados; separação por tons de fundo em vez de bordas fortes e sombras.
+- **Responsivo**: em ecrãs pequenos as colunas colapsam (sidebar em drawer, lista e painel em navegação sequencial).
+
+Adaptações ao âmbito da v1 (`specs/mission.md` prevalece sobre a imagem):
+
+- Textos da UI em **português** ("As minhas notas", "Pesquisar notas...", "Nova nota", etc.).
+- **Sem perfil de utilizador** nem "Created by" (não há autenticação) — substituir o topo da sidebar pelo nome/logótipo do NoteFlow.
+- As secções da sidebar mapeiam para as vistas da v1: Dashboard, Todas as notas, Favoritas, Arquivadas e a lista de **categorias**; "Add new folder" → "Nova categoria".
+- Os chips de tags representam a **categoria** da nota (uma por nota na v1).
+- Mostrar "Criada em" e "Última actualização" nos metadados.
+- A barra de formatação rich-text e as imagens embebidas **não** fazem parte da v1 (conteúdo em texto; anexos fora de âmbito) — não implementar.
+- Acções da nota (favorita, arquivar, eliminar) ficam no menu `...` do painel.
+
 ## Fluxo SDD
 
 1. Escolher o próximo item por fazer em `specs/roadmap.md`.
