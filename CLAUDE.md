@@ -54,7 +54,7 @@ Adaptações ao âmbito da v1 (`specs/mission.md` prevalece sobre a imagem):
 - `npm run start` — servir o build de produção
 - `npm run lint` — ESLint (`eslint.config.mjs`: `eslint-config-next` core-web-vitals + typescript)
 
-Ainda não há framework de testes configurado. Prisma, Zod e a ligação ao Supabase estão planeados mas ainda não instalados (Fase 2 do roadmap). Na **Fase 1 (só UI)** trabalha-se apenas com dados mock — não introduzir base de dados, Prisma nem Server Actions nessa fase.
+Ainda não há framework de testes configurado. Prisma, Zod e a ligação ao SQLite estão planeados mas ainda não instalados (Fase 2 do roadmap). Na **Fase 1 (só UI)** trabalha-se apenas com dados mock — não introduzir base de dados, Prisma nem Server Actions nessa fase.
 
 ## Next.js 16 — atenção
 
@@ -68,8 +68,8 @@ Versões: **Next.js 16.5 / React 19.3**, com breaking changes face a versões an
 
 (Detalhe em `specs/tech-stack.md`.)
 
-- Supabase é usado **apenas** como PostgreSQL, acedido exclusivamente via Prisma. Não usar Supabase Auth nem o SDK cliente do Supabase.
-- Credenciais só em variáveis de ambiente (`DATABASE_URL` pooler, `DIRECT_URL` para migrações).
+- A base de dados é **SQLite**, num ficheiro local, acedida exclusivamente via Prisma. Não usar PostgreSQL, Supabase nem outros serviços de base de dados na cloud.
+- O caminho do ficheiro SQLite é configurado em `DATABASE_URL` (`.env`, nunca commitado); não são necessárias credenciais. Os ficheiros da base de dados também não são commitados.
 - Leituras em Server Components através de uma camada de acesso a dados; mutações via Server Actions com input validado por Zod.
 - `"use client"` apenas onde há interactividade.
 - Alias `@/*` aponta para a raiz do repositório; tipos de rota (ex.: `LayoutProps<"/">`) são gerados em `.next/types`.

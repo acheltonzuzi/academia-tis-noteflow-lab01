@@ -67,4 +67,4 @@ Utilizadores individuais que precisam de um espaço digital para:
 
 ## Critério de sucesso
 
-Uma aplicação web funcional, responsiva e intuitiva que centraliza a gestão de notas pessoais, com arquitectura organizada, código de fácil manutenção, persistência no Supabase (PostgreSQL) e acesso a dados através do Prisma ORM.
+Uma aplicação web funcional, responsiva e intuitiva que centraliza a gestão de notas pessoais, com arquitectura organizada, código de fácil manutenção, persistência local em SQLite e acesso a dados através do Prisma ORM.

@@ -8,11 +8,11 @@
 | React 19.3 | UI | instalado |
 | TypeScript 5 (strict) | Linguagem | instalado |
 | Tailwind CSS 4.3 | Estilização (via regra Turbopack, não PostCSS) | instalado |
-| Supabase | PostgreSQL gerido na cloud | a configurar |
+| SQLite | Base de dados local, num único ficheiro | a configurar |
 | Prisma ORM | Modelos, consultas e migrações | a instalar |
 | Zod | Validação de dados (formulários e Server Actions) | a instalar |
 
-**Não** se utiliza Supabase Auth, Supabase client SDK nem qualquer outro mecanismo de autenticação na v1 — o Supabase serve apenas como fornecedor de PostgreSQL, acedido exclusivamente via Prisma.
+Não há serviços de base de dados na cloud nem SDK de fornecedor de base de dados. O acesso ao SQLite é feito exclusivamente via Prisma. A v1 não inclui autenticação.
 
 ## Configuração do Next.js relevante
 
@@ -22,11 +22,10 @@ Definida em `next.config.ts`:
 - `partialPrefetching: true`.
 - Tailwind ligado por `turbopack.rules` com o loader `@tailwindcss/turbopack`; tokens de tema em `app/globals.css` (`@theme inline`).
 
-## Base de dados (Supabase + Prisma)
+## Base de dados (SQLite + Prisma)
 
-- Credenciais apenas em variáveis de ambiente (`.env`, nunca commitado):
-  - `DATABASE_URL` — ligação via pooler do Supabase (consultas da aplicação).
-  - `DIRECT_URL` — ligação directa (migrações).
+- A base de dados é um ficheiro SQLite local; o caminho é configurado através de `DATABASE_URL` em `.env` (nunca commitado).
+- Não são necessárias credenciais, poolers ou serviços externos.
 - Migrações geridas com `prisma migrate`; o schema Prisma é a fonte de verdade do modelo de dados.
 - Um único cliente Prisma partilhado (singleton) para evitar múltiplas ligações em desenvolvimento.
 - Confirmar na documentação da versão do Prisma instalada a forma actual de configurar datasource/URLs.

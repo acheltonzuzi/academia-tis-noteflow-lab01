@@ -4,7 +4,7 @@ Cada fase é implementada como uma ou mais features com especificação própria
 
 ## Fase 1 — Interface (UI)
 
-Foco exclusivo na interface: todas as páginas e componentes construídos com **dados mock** (estáticos, em memória), sem base de dados, Prisma, Supabase nem Server Actions. O objectivo é validar o design, a navegação e a experiência antes de ligar a persistência.
+Foco exclusivo na interface: todas as páginas e componentes construídos com **dados mock** (estáticos, em memória), sem base de dados, Prisma nem Server Actions. O objectivo é validar o design, a navegação e a experiência antes de ligar a persistência.
 
 **Base de design:** `public/main-ui.png` — layout em três colunas (sidebar, lista de notas, painel da nota), estilo minimalista e monocromático. Ver a secção "Referência de design" no `CLAUDE.md` para os detalhes e as adaptações ao âmbito da v1.
 
@@ -22,7 +22,7 @@ Foco exclusivo na interface: todas as páginas e componentes construídos com **
 - [ ] Responsividade (mobile, tablet, desktop) e revisão de acessibilidade básica.
 
 ## Fase 2 — Fundações de dados
-- [ ] Instalar e configurar Prisma, Zod e ligação ao Supabase (`DATABASE_URL`, `DIRECT_URL`, `.env.example`).
+- [ ] Instalar e configurar Prisma, Zod e ligação local ao SQLite (`DATABASE_URL`, `.env.example`).
 - [ ] Schema Prisma inicial (`Note`, `Category`) e primeira migração.
 - [ ] Cliente Prisma singleton e camada de acesso a dados que substitui os dados mock.
 
