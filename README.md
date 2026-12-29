@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NoteFlow
 
-## Getting Started
+Aplicação web de gestão de notas pessoais: criar, editar, organizar por categorias, pesquisar, marcar como favoritas e arquivar notas, num único espaço simples e moderno.
 
-First, run the development server:
+![Interface de referência do NoteFlow](public/main-ui.png)
+
+> A imagem acima é a referência de design da interface (layout em três colunas: sidebar, lista de notas e painel da nota).
+
+## Funcionalidades (v1)
+
+- **Notas** — criar, consultar, editar e eliminar, com data de criação e da última actualização.
+- **Categorias** — criar, editar, eliminar e associar notas a categorias.
+- **Favoritos e arquivo** — marcar notas como favoritas, arquivar e restaurar.
+- **Pesquisa** — por título e conteúdo, com filtros por categoria e favoritas.
+- **Dashboard** — totais de notas, favoritas e arquivadas, categorias e notas recentes.
+
+A v1 é uma aplicação pessoal **sem autenticação**. Partilha, colaboração, múltiplos utilizadores, anexos e IA ficam para versões futuras.
+
+## Stack
+
+| Tecnologia | Função |
+|---|---|
+| [Next.js 16](https://nextjs.org) (App Router) + React 19 | Framework |
+| TypeScript | Linguagem |
+| Tailwind CSS 4 | Estilização |
+| Supabase (PostgreSQL) | Base de dados *(planeado)* |
+| Prisma ORM | Acesso a dados e migrações *(planeado)* |
+| Zod | Validação *(planeado)* |
+
+## Estado do projecto
+
+Em desenvolvimento — **Fase 1: Interface**. Nesta fase a UI é construída com dados mock; a ligação à base de dados chega na Fase 2. Ver o [roadmap](specs/roadmap.md).
+
+## Começar
+
+Requisitos: Node.js e npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento (Turbopack) |
+| `npm run build` | Build de produção |
+| `npm run start` | Servir o build de produção |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Desenvolvimento orientado por especificações (SDD)
 
-To learn more about Next.js, take a look at the following resources:
+O projecto segue Spec-Driven Development. As especificações em [`specs/`](specs/) são a fonte de verdade:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [`mission.md`](specs/mission.md) — visão, público-alvo e âmbito.
+- [`tech-stack.md`](specs/tech-stack.md) — tecnologias, modelo de dados e convenções de arquitectura.
+- [`roadmap.md`](specs/roadmap.md) — fases e features.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cada feature do roadmap tem a sua pasta em `specs/features/NNN-nome/` com `spec.md` (o quê e porquê), `plan.md` (como) e `tasks.md` (tarefas). O fluxo completo está descrito no [`CLAUDE.md`](CLAUDE.md).
